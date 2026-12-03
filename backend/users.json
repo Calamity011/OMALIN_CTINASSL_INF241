@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1795796308883",
+    "name": "sample",
+    "email": "sample@gmail.com",
+    "password": "$2b$10$ZLvUKR1cl8SS0CLGqPxMRe71X2TaVVxHuTdOJomND9j3nOVn4c6Oi"
+  },
+  {
+    "id": "1795797388427",
+    "name": "Juan Dela Cruz",
+    "email": "juan@gmail.com",
+    "password": "$2b$10$PlpIs4DkT9/VBV0m0fLG5.dmLHKH1bO9s6lxB/0Jg.IsCi6w5UA1m"
+  },
+  {
+    "id": "1795798210952",
+    "name": "matt",
+    "email": "matt@gmail.com",
+    "password": "$2b$10$y0tpURnGbh/ptYNfhXgCpuzBCKoMTf9LHp3eOFWQtCxaituD9hDGq"
+  }
+]

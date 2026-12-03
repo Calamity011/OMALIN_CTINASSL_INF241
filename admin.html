@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | UrbanTrends</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+
+        <div class="admin-brand">
+            <div class="logo-box">UT</div>
+            <h1>UrbanTrends Admin</h1>
+        </div>
+
+        <div class="admin-header-right">
+            <span id="admin-name">Administrator</span>
+            <button id="logout-btn" class="admin-logout">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Manage your UrbanTrends online store.</p>
+            </div>
+
+            <a href="index.html" class="admin-back">
+                View Store
+            </a>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="admin-stats">
+
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h2 id="total-products">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Registered Customers</p>
+                <h2 id="total-users">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Inventory Stock</p>
+                <h2 id="total-stock">0</h2>
+            </div>
+
+        </section>
+
+        <!-- PRODUCT MANAGEMENT -->
+
+        <section class="admin-panel">
+
+            <div class="admin-panel-header">
+
+                <div>
+                    <h2>Product Management</h2>
+                    <p>Add, edit, search and delete products.</p>
+                </div>
+
+                <button id="add-product-btn" class="admin-primary">
+                    + Add Product
+                </button>
+
+            </div>
+
+            <div class="admin-search">
+
+                <input
+                    type="text"
+                    id="search-product"
+                    placeholder="Search products..."
+                >
+
+            </div>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="product-table-body">
+
+                        <tr>
+                            <td colspan="5">Loading products...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ADD / EDIT PRODUCT FORM -->
+
+        <section class="admin-panel" id="product-form-section" hidden>
+
+            <h2 id="form-title">Add New Product</h2>
+
+            <form id="product-form">
+
+                <input type="hidden" id="product-id">
+
+                <div class="admin-form-grid">
+
+                    <div class="admin-field">
+
+                        <label for="product-name">Product Name</label>
+
+                        <input
+                            type="text"
+                            id="product-name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="admin-field">
+
+                        <label for="product-price">Price ($)</label>
+
+                        <input
+                            type="number"
+                            id="product-price"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="admin-field">
+
+                        <label for="product-category">Category</label>
+
+                        <select id="product-category" required>
+
+                            <option value="">Select Category</option>
+                            <option value="men">Men</option>
+                            <option value="women">Women</option>
+                            <option value="outerwear">Outerwear</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="admin-field">
+
+                        <label for="product-stock">Stock Quantity</label>
+
+                        <input
+                            type="number"
+                            id="product-stock"
+                            min="0"
+                            step="1"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="admin-field full-width">
+
+                        <label for="product-image">Product Image URL</label>
+
+                        <input
+                            type="url"
+                            id="product-image"
+                            placeholder="https://example.com/image.jpg"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="admin-field full-width">
+
+                        <label for="product-description">Description</label>
+
+                        <textarea
+                            id="product-description"
+                            rows="3"
+                        ></textarea>
+
+                    </div>
+
+                    <div class="admin-field full-width">
+
+                        <label>Product Sections</label>
+
+                        <div class="admin-checkboxes">
+
+                            <label>
+                                <input type="checkbox" name="sections" value="new">
+                                New Arrivals
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="sections" value="best">
+                                Best Sellers
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="sections" value="street">
+                                Streetwear
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="sections" value="basics">
+                                Basics
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="sections" value="sale">
+                                Sale Items
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-form-actions">
+
+                    <button type="submit" class="admin-primary">
+                        Save Product
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-form-btn"
+                        class="admin-secondary"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <p id="admin-message" class="admin-message"></p>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 UrbanTrends. Admin Dashboard.</p>
+    </footer>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | UrbanTrends</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+
+        <div class="admin-brand">
+            <div class="logo-box">UT</div>
+            <h1>UrbanTrends Admin</h1>
+        </div>
+
+        <div class="admin-header-right">
+            <span id="admin-name">Administrator</span>
+            <button id="logout-btn" class="admin-logout">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Manage your UrbanTrends online store.</p>
+            </div>
+
+            <a href="index.html" class="admin-back">
+                View Store
+            </a>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="admin-stats">
+
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h2 id="total-products">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Registered Customers</p>
+                <h2 id="total-users">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Inventory Stock</p>
+                <h2 id="total-stock">0</h2>
+            </div>
+
+        </section>
+
+        <!-- PRODUCT MANAGEMENT -->
+
+        <section class="admin-panel">
+
+            <div class="admin-panel-header">
+
+                <div>
+                    <h2>Product Management</h2>
+                    <p>Add, edit, search and delete products.</p>
+                </div>
+
+                <button id="add-product-btn" class="admin-primary">
+                    + Add Product
+                </button>
+
+            </div>
+
+            <div class="admin-search">
+
+                <input
+                    type="text"
+                    id="search-product"
+                    placeholder="Search products..."
+                >
+
+            </div>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="product-table-body">
+
+                        <tr>
+                            <td colspan="5">Loading products...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ADD / EDIT PRODUCT FORM -->
+
+        <section class="admin-panel" id="product-form-section" hidden>
+
+            <h2 id="form-title">Add New Product</h2>
+
+            <form id="product-form">
+
+                <input type="hidden" id="product-id">
+
+                <div class="admin-form-grid">
+
+                    <div class="admin-field">
+
+                        <label for="product-name">Product Name</label>
+
+                        <input
+                            type="text"
+                            id="product-name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="admin-field">
+
+                        <label for="product-price">Price ($)</label>
+
+                        <input
+                            type="number"
+                            id="product-price"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="admin-field">
+
+                        <label for="product-category">Category</label>
+
+                        <select id="product-category" required>
+
+                            <option value="">Select Category</option>
+                            <option value="men">Men</option>
+                            <option value="women">Women</option>
+                            <option value="outerwear">Outerwear</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="admin-field">
+
+                        <label for="product-stock">Stock Quantity</label>
+
+                        <input
+                            type="number"
+                            id="product-stock"
+                            min="0"
+                            step="1"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="admin-field full-width">
+
+                        <label for="product-image">Product Image URL</label>
+
+                        <input
+                            type="url"
+                            id="product-image"
+                            placeholder="https://example.com/image.jpg"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="admin-field full-width">
+
+                        <label for="product-description">Description</label>
+
+                        <textarea
+                            id="product-description"
+                            rows="3"
+                        ></textarea>
+
+                    </div>
+
+                    <div class="admin-field full-width">
+
+                        <label>Product Sections</label>
+
+                        <div class="admin-checkboxes">
+
+                            <label>
+                                <input type="checkbox" name="sections" value="new">
+                                New Arrivals
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="sections" value="best">
+                                Best Sellers
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="sections" value="street">
+                                Streetwear
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="sections" value="basics">
+                                Basics
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="sections" value="sale">
+                                Sale Items
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-form-actions">
+
+                    <button type="submit" class="admin-primary">
+                        Save Product
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-form-btn"
+                        class="admin-secondary"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <p id="admin-message" class="admin-message"></p>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 UrbanTrends. Admin Dashboard.</p>
+    </footer>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
