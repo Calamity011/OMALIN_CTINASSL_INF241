@@ -4,9 +4,7 @@ require("dotenv").config();
 
 const Product = require("./models/products");
 
-// Existing UrbanTrends products
 const products = [
-
     // NEW ARRIVALS
     {
         name: "Red Flow Dress",
@@ -160,39 +158,53 @@ const products = [
         sections: ["sale"],
         stock: 20
     }
-
 ];
 
 async function seedProducts() {
+    if (!process.env.MONGO_URI) {
+        throw new Error("MONGO_URI is missing from backend/.env");
+    }
 
     try {
-
-        await mongoose.connect(process.env.MONGO_URI);
+        await mongoose.connect(process.env.MONGO_URI, {
+            serverSelectionTimeoutMS: 10000
+        });
 
         console.log("Connected to MongoDB.");
 
-        // Insert or update products by name
-        for (const product of products) {
+        let inserted = 0;
+        let skipped = 0;
 
-            await Product.updateOne(
+        for (const product of products) {
+            const result = await Product.updateOne(
                 { name: product.name },
-                { $set: product },
+                {
+                    $setOnInsert: product
+                },
                 { upsert: true }
             );
 
+            if (result.upsertedCount > 0) {
+                inserted++;
+                console.log("Inserted:", product.name);
+            } else {
+                skipped++;
+                console.log("Preserved existing product:", product.name);
+            }
         }
 
-        console.log("Products successfully added!");
-        console.log("Total products:", products.length);
+        console.log("--------------------------------");
+        console.log("Product seeding completed.");
+        console.log("New products inserted:", inserted);
+        console.log("Existing products preserved:", skipped);
+        console.log("--------------------------------");
 
     } catch (error) {
-
         console.error("Product seeding error:", error);
+        process.exitCode = 1;
 
     } finally {
-
         await mongoose.disconnect();
-
     }
 }
 
